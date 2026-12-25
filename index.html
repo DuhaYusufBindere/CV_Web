@@ -7,15 +7,15 @@
 <meta name="description" content="Duha Yusuf Bindere — Bilişim Sistemleri Mühendisliği öğrencisi, Hürtürk İHA Takımı Yazılım Ekip Mentörü. Otonom sistemler, backend ve yapay zekâ.">
 <meta property="og:title" content="Duha Yusuf Bindere">
 <meta property="og:description" content="Otonom sistemler, backend ve yapay zekâ üzerine çalışan Bilişim Sistemleri Mühendisliği öğrencisi.">
-<meta name="theme-color" content="#F5F1E8">
+<meta name="theme-color" content="#F4F9FD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Figtree:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F5F1E8;--bg2:#EDE9DF;--surface:#E8E3D7;
   --ink:#14130F;--ink2:#3A3830;--muted:#8A867D;--line:#CCC8BE;
-  --blue:#1428CC;--blue2:#0E1E99;--blue-soft:rgba(20,40,204,.08);
+  --blue:#1428CC;--blue2:#0E1E99;--blue-soft:color-mix(in srgb,var(--blue) 10%,transparent);
   --display:'Syne',sans-serif;--mono:'Syne Mono',monospace;--serif:'Lora',serif;
   --pad:clamp(20px,5vw,72px);
   --ease:cubic-bezier(.2,.7,.1,1);
@@ -32,11 +32,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9000;o
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* ── LOADER ── */
-#loader{position:fixed;inset:0;background:var(--ink);color:var(--bg);z-index:9500;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);transition:transform 1s var(--ease)}
+#loader{position:fixed;inset:0;background:var(--panel);color:var(--pfg);z-index:9500;display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad);transition:transform 1s var(--ease)}
 #loader.done{transform:translateY(-100%)}
 #loader .l-top{font-family:var(--mono);font-size:12px;letter-spacing:.2em;display:flex;justify-content:space-between;opacity:.6}
 #loader .l-num{font-size:clamp(80px,18vw,240px);font-weight:800;line-height:.85;letter-spacing:-.04em}
-#loader .l-bar{height:2px;background:rgba(245,241,232,.15);position:relative;overflow:hidden}
+#loader .l-bar{height:2px;background:color-mix(in srgb,var(--pfg) 15%,transparent);position:relative;overflow:hidden}
 #loader .l-bar i{position:absolute;inset:0;background:var(--blue);transform-origin:left;transform:scaleX(0)}
 
 /* ── CURSOR ── */
@@ -59,7 +59,7 @@ html.cc.out #cur,html.cc.out #ring{opacity:0}
 
 /* ── NAV ── */
 nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .3s,padding .3s}
-nav.solid{background:rgba(245,241,232,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px var(--pad);border-bottom:1px solid var(--line)}
+nav.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px var(--pad);border-bottom:1px solid var(--line)}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
 .logo b{color:var(--blue)}
 .nav-links{display:flex;gap:22px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
@@ -87,7 +87,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .s-title{font-size:clamp(40px,7vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.95}
 .s-title em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.02em}
 .s-side{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;text-align:right}
-.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:5px 10px;border:1px solid var(--line);border-radius:30px;color:var(--ink2);background:rgba(255,255,255,.35)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:5px 10px;border:1px solid var(--line);border-radius:30px;color:var(--ink2);background:var(--tag)}
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.on{opacity:1;transform:none}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
@@ -100,7 +100,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .hero-bgtxt{position:absolute;right:-2vw;bottom:-4vw;font-size:28vw;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line);opacity:.6;line-height:.8;pointer-events:none;user-select:none;z-index:0}
 .hero-l{position:relative;z-index:2}
 .hero-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:28px}
-.hero-kicker .dot{width:8px;height:8px;border-radius:50%;background:#1a9b4b;box-shadow:0 0 0 0 rgba(26,155,75,.5);animation:pulse 2s infinite}
+.hero-kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(26,155,75,.5);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(26,155,75,0)}100%{box-shadow:0 0 0 0 rgba(26,155,75,0)}}
 .hero-name{font-size:clamp(56px,10.5vw,168px);font-weight:800;line-height:.86;letter-spacing:-.055em}
 .hero-name .ln{display:block}
@@ -116,7 +116,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .hero-btns{display:flex;gap:12px;margin-top:44px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:50px;font-weight:600;font-size:15px;border:1px solid var(--ink);transition:background .3s,color .3s,border-color .3s;will-change:transform}
 .btn.pri{background:var(--ink);color:var(--bg)}
-.btn.pri:hover{background:var(--blue);border-color:var(--blue)}
+.btn.pri:hover{background:var(--blue);color:var(--on);border-color:var(--blue)}
 .btn:not(.pri):hover{background:var(--ink);color:var(--bg)}
 .btn .ar{transition:transform .3s}.btn:hover .ar{transform:translateX(4px)}
 
@@ -149,7 +149,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 }
 
 /* ── MARQUEE ── */
-.marq{background:var(--ink);color:var(--bg);padding:22px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:3}
+.marq{background:var(--panel);color:var(--pfg);padding:22px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:3}
 .marq-in{display:inline-flex;gap:48px;animation:mq 38s linear infinite;font-size:clamp(22px,3vw,38px);font-weight:700;letter-spacing:-.02em}
 .marq-in span{display:inline-flex;align-items:center;gap:48px}
 .marq-in span::after{content:"✦";color:var(--blue);font-size:.6em}
@@ -165,8 +165,8 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .info-row{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .info-row span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .info-row b{font-weight:600;font-size:17px}
-.info-row b.av{color:#1a7a40;display:flex;align-items:center;gap:8px}
-.info-row b.av::before{content:"";width:8px;height:8px;border-radius:50%;background:#1a9b4b}
+.info-row b.av{color:var(--ok);display:flex;align-items:center;gap:8px}
+.info-row b.av::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
 
 /* ── EXPERIENCE ── */
@@ -189,25 +189,25 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 @media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
 
 /* ── SKILLS ── */
-#skills{background:var(--ink);color:var(--bg)}
-#skills .s-head{border-color:rgba(245,241,232,.15)}
-#skills .s-side{color:rgba(245,241,232,.45)}
+#skills{background:var(--panel);color:var(--pfg)}
+#skills .s-head{border-color:color-mix(in srgb,var(--pfg) 15%,transparent)}
+#skills .s-side{color:color-mix(in srgb,var(--pfg) 62%,transparent)}
 .sk-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
 .sk-stage{position:relative;aspect-ratio:1/1;max-height:640px;cursor:grab;touch-action:pan-y}
 .sk-stage:active{cursor:grabbing}
 #skill3d{position:absolute;inset:0;width:100%;height:100%}
 #sk-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#sk-labels span{position:absolute;left:0;top:0;font-family:var(--mono);font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:3px 8px;border-radius:20px;background:rgba(20,19,15,.88);transform-origin:center;will-change:transform,opacity;transition:background .25s,color .25s}
-#sk-labels span.hi{background:var(--blue);color:#fff}
-.sk-hint{position:absolute;bottom:0;left:0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(245,241,232,.4)}
+#sk-labels span{position:absolute;left:0;top:0;font-family:var(--mono);font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:3px 8px;border-radius:20px;background:color-mix(in srgb,var(--panel) 88%,transparent);transform-origin:center;will-change:transform,opacity;transition:background .25s,color .25s}
+#sk-labels span.hi{background:var(--blue);color:var(--on)!important}
+.sk-hint{position:absolute;bottom:0;left:0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:color-mix(in srgb,var(--pfg) 62%,transparent)}
 .sk-cats{display:grid;gap:4px}
-.sk-cat{border-top:1px solid rgba(245,241,232,.15);padding:20px 0;cursor:pointer;transition:padding .3s}
+.sk-cat{border-top:1px solid color-mix(in srgb,var(--pfg) 15%,transparent);padding:20px 0;cursor:pointer;transition:padding .3s}
 .sk-cat:hover,.sk-cat.act{padding-left:14px}
 .sk-cat h4{display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em}
-.sk-cat h4 i{font-style:normal;font-family:var(--mono);font-size:11px;color:rgba(245,241,232,.4);font-weight:400}
-.sk-cat.act h4{color:#7d8cff}
+.sk-cat h4 i{font-style:normal;font-family:var(--mono);font-size:11px;color:color-mix(in srgb,var(--pfg) 62%,transparent);font-weight:400}
+.sk-cat.act h4{color:var(--pacc)}
 .sk-cat ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.sk-cat li{font-family:var(--mono);font-size:12px;padding:5px 11px;border:1px solid rgba(245,241,232,.2);border-radius:30px;color:rgba(245,241,232,.8)}
+.sk-cat li{font-family:var(--mono);font-size:12px;padding:5px 11px;border:1px solid color-mix(in srgb,var(--pfg) 20%,transparent);border-radius:30px;color:color-mix(in srgb,var(--pfg) 80%,transparent)}
 @media(max-width:900px){.sk-wrap{grid-template-columns:1fr}.sk-stage{max-height:420px}}
 
 /* ── PROJECTS ── */
@@ -232,8 +232,8 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.pgrid{grid-template-columns:1fr}}
-.pcard{position:relative;border:1px solid var(--line);padding:28px;background:rgba(255,255,255,.3);display:flex;flex-direction:column;min-height:330px;transform-style:preserve-3d;transition:border-color .3s,box-shadow .4s,opacity .4s,transform .5s var(--ease);will-change:transform}
-.pcard:hover{border-color:var(--ink);box-shadow:0 30px 60px -30px rgba(20,19,15,.35)}
+.pcard{position:relative;border:1px solid var(--line);padding:28px;background:var(--card);display:flex;flex-direction:column;min-height:330px;transform-style:preserve-3d;transition:border-color .3s,box-shadow .4s,opacity .4s,transform .5s var(--ease);will-change:transform}
+.pcard:hover{border-color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
 .pcard.hide{display:none}
 .pcard .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--surface);transform:translateZ(30px)}
 .pcard .top{display:flex;justify-content:space-between;align-items:flex-start}
@@ -245,7 +245,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .pcard .lnk i{font-style:normal;transition:transform .3s}
 .pcard:hover .lnk{color:var(--blue)}
 .pcard:hover .lnk i{transform:translate(3px,-3px)}
-.pcard .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(20,40,204,.08),transparent 45%);opacity:0;transition:opacity .3s}
+.pcard .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--blue) 10%,transparent),transparent 45%);opacity:0;transition:opacity .3s}
 .pcard:hover .shine{opacity:1}
 
 
@@ -275,7 +275,7 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .gt .rl{padding:12px 8px 12px 0;color:var(--ink);border-bottom:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gt .tr{grid-column:2/9;position:relative;border-bottom:1px dashed var(--line)}
 .gt .bar{position:absolute;top:9px;height:18px;border-radius:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--ease)}
-.gt .bar.b{background:var(--blue)}.gt .bar.h{background:repeating-linear-gradient(45deg,var(--ink) 0 4px,transparent 4px 8px);border:1px solid var(--ink)}
+.gt .bar.b{background:var(--blue)}.gt .bar.b span{color:var(--on)!important}.gt .bar.h{background:repeating-linear-gradient(45deg,var(--ink) 0 4px,transparent 4px 8px);border:1px solid var(--ink)}
 .gt .bar{overflow:hidden}.gt .bar span{position:absolute;left:8px;top:2px;color:var(--bg);font-size:10px;white-space:nowrap}
 .gt .bar.h span{color:var(--ink);background:var(--bg);padding:0 4px;top:1px}
 .gt .ms{position:absolute;top:12px;width:12px;height:12px;background:var(--blue);transform:rotate(45deg) scale(0);transition:transform .5s .9s var(--ease)}
@@ -301,17 +301,17 @@ section{position:relative;padding:clamp(90px,12vw,160px) var(--pad)}
 .cert .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--ink);padding:24px;display:flex;flex-direction:column;background:var(--bg);overflow:hidden}
 .cert .front::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 0 20px var(--bg),0 0 0 21px var(--line),0 0 0 40px var(--bg),0 0 0 41px var(--line)}
 .cert .issuer{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);position:relative}
-.cert .seal{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em;margin:22px 0 auto;position:relative}
-.cert .seal.b{background:var(--blue)}
+.cert .seal{width:58px;height:58px;border-radius:50%;background:var(--panel);color:var(--pfg);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em;margin:22px 0 auto;position:relative}
+.cert .seal.b{background:var(--blue);color:var(--on)}
 .cert h4{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:18px}
 .cert .dt{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;margin-top:12px;display:flex;justify-content:space-between}
-.cert .back{transform:rotateY(180deg);background:var(--ink);color:var(--bg)}
-.cert .back p{font-family:var(--serif);line-height:1.6;font-size:15px;color:rgba(245,241,232,.82);margin-top:14px}
-.cert .back .id{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:rgba(245,241,232,.45);margin-top:auto;word-break:break-all}
-.cert .back a{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#9aa6ff;display:inline-flex;gap:8px}
+.cert .back{transform:rotateY(180deg);background:var(--panel);color:var(--pfg)}
+.cert .back p{font-family:var(--serif);line-height:1.6;font-size:15px;color:color-mix(in srgb,var(--pfg) 82%,transparent);margin-top:14px}
+.cert .back .id{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:color-mix(in srgb,var(--pfg) 62%,transparent);margin-top:auto;word-break:break-all}
+.cert .back a{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--pacc);display:inline-flex;gap:8px}
 .cert .back a:hover{color:#fff}
 .cert .flip-h{position:absolute;bottom:14px;right:16px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
-.cert .back .flip-h{color:rgba(245,241,232,.35)}
+.cert .back .flip-h{color:color-mix(in srgb,var(--pfg) 62%,transparent)}
 .cert-note{margin-top:28px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
 
 /* ── CONTACT ── */
@@ -341,6 +341,176 @@ footer a:hover{color:var(--blue)}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .rv{opacity:1;transform:none}.split .w>span{transform:none}
 }
+
+/* ═════ ORTAK DÜZELTMELER ═════ */
+.split .w{padding:.14em .07em .16em 0;margin:-.14em -.07em -.16em 0}
+.split .w>span{transform:translateY(130%)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.ic{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pcard .ic{font-size:17px;font-weight:600}
+.stat>span,.tag,.info-row span,.s-side,.hud,.hero-kicker{font-size:12px}
+.nav-links a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1180px){.nav-links{gap:14px;letter-spacing:.02em}.nav-cta{display:none}}
+.hud.tl,.hud.br{width:200px}
+.cert h4,.pcard h4{text-wrap:balance}
+.about-grid>*{min-width:0}.info-row b{overflow-wrap:anywhere}
+@media(max-width:900px){.info-row{grid-template-columns:88px 1fr}.info-row b{font-size:15px}.cert{width:100%;aspect-ratio:auto}}
+@media(max-width:900px){.gt .rl{white-space:normal;padding-block:7px;line-height:1.2;min-height:36px;display:flex;align-items:center;font-size:10px}}
+/* Gantt "BUGÜN" etiketi ay adlarının üstüne binmesin */
+.gt .now::before{top:auto;bottom:-17px;left:0;transform:translateX(-50%)}
+.gt+.ap-note{margin-top:30px}
+/* menüden gelince başlık üst çubuğun altında kalmasın */
+#experience,#approach{scroll-margin-top:100px}
+/* şemalarda rengi verilmemiş yazılar koyu zeminde siyah kalmasın; ok üstüne gelen etiket okunsun */
+.ap-svg{fill:var(--ink)}
+.ap-svg g[font-size="9"] text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+
+/* ═════ TEMA: Açık Gökyüzü ═════ */
+:root{--bg:#F4F9FD;--bg2:#E6F1FA;--surface:#D7E8F5;--ink:#10263F;--ink2:#354B63;--muted:#566D85;--line:#C6D9E8;--blue:#D9421C;--blue2:#B53212;--on:#FFFFFF;--panel:#101C3F;--pfg:#F1F6FF;--pacc:#FFB59E;--ok:#17683A;--tag:#FFFFFF;--card:#FFFFFF;--display:'Bricolage Grotesque',sans-serif;--mono:'Figtree',sans-serif;--serif:'Figtree',sans-serif}
+/* yaklaşım: başlıklar üstte sekme, çizim ve metin altta yan yana */
+@media(min-width:901px){
+ .ap-wrap{grid-template-columns:repeat(4,1fr);gap:0}
+ .ap-list,.ap-item{display:contents}
+ .ap-item h4{grid-row:1;align-self:stretch;cursor:pointer}.ap-item h4 b{display:none}
+ .ap-item:nth-child(1) h4{grid-column:1}.ap-item:nth-child(2) h4{grid-column:2}.ap-item:nth-child(3) h4{grid-column:3}.ap-item:nth-child(4) h4{grid-column:4}
+ .ap-item .bd{grid-row:2;grid-column:3/5;align-self:start}
+ .ap-stage{grid-row:2;grid-column:1/3;position:relative;top:0;min-height:0}
+}
+body::after{display:none}
+.s-title,.hero-name,.ct-big,.feat h3,.about-h{letter-spacing:-.04em}
+.s-title em,.about-h em,.ct-big em{font-family:var(--display);font-style:normal;font-weight:inherit;letter-spacing:inherit}
+.tag{font-size:13px}
+/* açılış: bulutların arasından */
+.sky{position:absolute;inset:0;overflow:hidden}.sky svg{position:absolute;inset:0 -8%;width:116%;height:100%;animation:drift 60s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(5%)}}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:var(--blue2);border-color:var(--blue2)}
+.btn:not(.pri):not(:hover){background:#fff;border-color:#fff}
+.s-head{border:0;padding:0;margin-bottom:44px}.s-num{display:none}
+.s-title{font-size:clamp(40px,5.6vw,80px);font-weight:700}
+.about-h{font-weight:700}
+.about-p{font-size:18px}
+.info{border:0;background:#fff;border-radius:28px;padding:12px 28px;align-self:start}.info-row:last-child{border:0}
+.info-row b{overflow-wrap:anywhere}
+.tl{padding-left:0}.tl-line{display:none}.job::before{display:none}
+.tl-org{background:#fff;border-radius:28px;padding:32px 34px 10px;margin-bottom:20px}
+.job .when b{font-weight:600}
+.feat{border:0;border-radius:32px;background:#fff}.feat-vis{border:0;background:linear-gradient(180deg,#BBDDF5,#E9F3FA)}
+.feat h3{font-weight:700}
+.pcard .ic{width:auto;height:auto;background:none;font-family:var(--display);font-size:22px;font-weight:700;color:var(--blue)}
+.pcard .lnk{border:0;font-weight:600;padding-top:0}
+.pcard .tag{border-color:transparent;background:var(--bg2)}
+.pcard:hover{box-shadow:0 24px 50px -28px rgba(16,38,63,.5)}
+.ap-stage{border:0;border-radius:28px;background:#fff}.ap-item h4,.job h4,.cert h4{font-weight:600}
+.gt .bar{border-radius:9px}
+.cert .face{border:0;border-radius:28px;background:#fff}.cert .front::before{display:none}.cert .back{background:var(--panel)}
+.ct-big{font-weight:700;font-size:clamp(52px,9.4vw,150px)}.ct-big em,.ct-links a:hover{color:#A52C0D}
+#contact .s-side,.form-note{color:var(--ink)}
+@media(max-width:900px){
+ .tl-org{padding:24px 20px 8px}#skills{border-radius:30px}
+}
+#skills .s-title em{color:var(--pacc)}
+/* ═ bölümler: gündüzden gün batımına uçuş ═ */
+.s-title em,#skills .s-title em{color:inherit}
+/* hakkımda: ortalanmış */
+#about .s-head{justify-content:center;margin-bottom:26px}#about .s-side{display:none}#about .s-title{font-size:26px;color:var(--ink2);letter-spacing:-.01em}
+.about-grid{display:block}.about-grid>:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,4vw,64px);max-width:1120px;margin:auto}
+.about-h{grid-column:1/-1;text-align:center;font-size:clamp(42px,7vw,108px);line-height:1;max-width:11.5em;margin:0 auto 50px}
+#about .about-p{margin:0;max-width:none}
+.info{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 10px;margin:56px auto 0;max-width:1120px;background:var(--bg2)}
+.info-row,.info-row:last-child{display:block;padding:20px 24px;border:0}.info-row span{display:block;margin-bottom:5px}.info-row b{font-size:19px}
+/* deneyim: tırmanış */
+.climb,.jet{display:none}.job h4 small{font-size:13px;letter-spacing:0;text-transform:none;font-weight:600}
+@media(min-width:1101px){
+ .tl-line+.tl-org{position:relative;background:none;border-radius:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px;align-items:start;margin-bottom:22px}
+ .tl-line+.tl-org .tl-org-h{grid-row:1;grid-column:1/3;display:block;max-width:560px}.tl-line+.tl-org .tl-org-h span{display:block;margin-top:8px;font-size:15px}
+ .climb{display:block;position:absolute;left:0;top:0;width:100%;height:300px;overflow:visible}.climb path{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+ .jet{display:block;position:absolute;right:-14px;top:12px;width:38px;transform:rotate(-7deg)}.jet path{fill:var(--blue)}
+ .tl-line+.tl-org .job{grid-row:1;display:block;background:#fff;border:0;border-radius:28px;padding:32px 30px;box-shadow:0 26px 50px -34px rgba(16,38,63,.45)}
+ .tl-line+.tl-org .job::before{display:block;left:calc(8.1% - 9px);top:-9px;width:18px;height:18px;background:var(--blue);border:4px solid #fff}
+ .tl-line+.tl-org .job:nth-of-type(2){grid-column:3;margin-top:60px}
+ .tl-line+.tl-org .job:nth-of-type(3){grid-column:2;margin-top:150px}
+ .tl-line+.tl-org .job:nth-of-type(4){grid-column:1;margin-top:290px}
+ .tl-line+.tl-org .job h4{font-size:25px;margin-top:14px;line-height:1.15}.tl-line+.tl-org .job h4 small{display:block;margin:6px 0 0}
+}
+/* yaklaşım: çizim sağda */
+.ap-list{gap:10px}.ap-item,.ap-item:last-child{border:0;border-radius:24px;padding:20px 24px;background:var(--bg2);transition:background .3s}.ap-item.act{background:#fff}
+/* sertifikalar: uçuş kartı */
+.cgrid{grid-template-columns:1fr 1fr}.cert{aspect-ratio:auto;height:230px}
+.cert .front{display:grid;grid-template-columns:1fr 150px;grid-template-rows:auto 1fr auto;column-gap:52px;padding:28px 26px 28px 32px;-webkit-mask:radial-gradient(circle 14px at calc(100% - 202px) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at calc(100% - 202px) 100%,transparent 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 14px at calc(100% - 202px) 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at calc(100% - 202px) 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.cert .front::after{content:"";position:absolute;right:201px;top:24px;bottom:24px;border-left:2px dashed var(--line)}
+.cert .seal{grid-column:2;grid-row:1/4;width:104px;height:104px;font-size:26px;margin:0;place-self:center}
+.cert .front>:not(.seal):not(.flip-h){grid-column:1}.cert h4{font-size:23px;margin:0;align-self:center}.cert .front .dt{margin:0}.cert .flip-h{font-size:12px;letter-spacing:0}
+/* iletişim: gün batımı */
+#cform{background:#fff;border-radius:28px;padding:26px 30px 24px;--line:#C6D9E8}
+@media(max-width:900px){
+ .about-grid>:first-child{display:block}.about-h{margin-bottom:28px}#about .about-p+.about-p{margin-top:16px}.info{grid-template-columns:1fr 1fr;margin-top:34px;padding:10px 4px}.info-row,.info-row:last-child{padding:13px 16px}.info-row b{font-size:16px}
+ .cgrid{grid-template-columns:1fr}.cert{height:240px}.cert .front{grid-template-columns:1fr 70px;column-gap:32px;padding:22px 16px 22px 22px;-webkit-mask:none;mask:none}.cert .front::after{right:102px}.cert .seal{width:62px;height:62px;font-size:17px}.cert h4{font-size:19px}
+ #cform{padding:16px 20px 20px}
+}
+.ap-svg g[font-size="9"] text{stroke:#fff}
+/* telefon: e-posta adresi ortasından bölünmesin */
+@media(max-width:900px){.info-row:nth-child(5),.info-row:nth-child(6){grid-column:1/-1}}
+
+/* ═════ İSKELET: öğle göğünden geceye tek parça iniş ═════ */
+.marq,#lock,.hud{display:none!important}
+#hero{padding:0 var(--pad);display:block;height:100svh;min-height:720px;overflow:hidden;background:linear-gradient(180deg,#5FA9E2 0,#8FC8F0 45%,#CBE6F8)}
+.sky{position:absolute;inset:0;overflow:hidden}.sky svg{position:absolute;inset:0 -8%;width:116%;height:100%;animation:drift 60s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(5%)}}
+.hero-l{position:static}
+.hero-name{position:absolute;inset:3.2svh var(--pad) auto;z-index:1;font-weight:800;font-size:clamp(90px,min(16.4vw,31svh),330px);line-height:1;letter-spacing:-.055em!important;color:#fff}
+.hero-name .ln{display:inline-block;margin-right:.16em}.hero-name .ln:nth-child(2){padding:0;margin:0}.hero-name .ln:nth-child(3){display:block;color:var(--ink);text-align:right;margin:min(18svh,9vw) 0 0}
+.hero-r{position:absolute;inset:0 0 17svh;height:auto;z-index:2}
+#hero3d{inset:0;width:100%;height:100%;-webkit-mask-image:none;mask-image:none}
+.hero-kicker,.hero-role,.hero-btns,.hero-stats{z-index:3}
+.hero-kicker{position:absolute;right:var(--pad);top:30px;margin:0;color:var(--ink);font-weight:600;font-size:15px}
+.hero-role{position:absolute;left:var(--pad);bottom:206px;margin:0;font-size:21px;color:var(--ink)}.hero-role .pre{font-style:normal;color:var(--ink)}
+.hero-btns{position:absolute;left:var(--pad);bottom:134px;margin:0}
+.hero-stats{position:absolute;right:var(--pad);bottom:126px;margin:0;gap:34px}.stat b{font-size:44px;font-weight:700}.stat>span{color:var(--ink);font-size:14px}.stat b sup{color:inherit}
+#projects{background:linear-gradient(180deg,#CBE6F8,#EAF5FC 60%,#F4F9FD)}
+#about{background:linear-gradient(180deg,#F4F9FD,#FFF6E6)}
+#experience{background:linear-gradient(180deg,#FFF6E6,#FFE9CB)}
+#approach{background:linear-gradient(180deg,#FFE9CB,#FFD3AE)}
+#certs{padding-bottom:430px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 130' preserveAspectRatio='none'%3E%3Cpath d='M0 78C120 60 190 22 300 34S470 92 600 84 800 40 930 52s180 44 290 30 150-34 220-40V130H0Z' fill='%23121B40'/%3E%3C/svg%3E") bottom/100% 130px no-repeat,radial-gradient(circle at 70% calc(100% - 70px),#FFF3DC 0 168px,rgba(255,226,178,.75) 170px,transparent 520px),linear-gradient(180deg,#FFD3AE,#FFB48C 55%,#F28C6E)}
+#skills,#contact{--ink:#F1F6FF;--ink2:#D3DCF2;--muted:#A9B6D6;--line:#3A4778;--blue:#FFB59E;--bg:#121B40;color:var(--ink)}
+#certs .cert-note,#certs .s-side,#approach .s-side{color:var(--ink2)}
+#skills{border-radius:0;margin:0;padding-top:70px;background:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 32% 71%,#fff,transparent),radial-gradient(1px 1px at 55% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 32%,#fff,transparent),radial-gradient(1px 1px at 91% 78%,#fff,transparent),radial-gradient(1px 1px at 66% 88%,#fff,transparent),linear-gradient(180deg,#121B40,#0D1534)}
+#contact{padding-bottom:120px;background:radial-gradient(1.5px 1.5px at 18% 16%,#fff,transparent),radial-gradient(1px 1px at 44% 8%,#fff,transparent),radial-gradient(1px 1px at 83% 21%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 42%,#fff,transparent),linear-gradient(180deg,#0D1534,#080D24)}
+footer{background:#080D24;color:#A9B6D6;border:0;padding-bottom:110px}footer a{color:#F1F6FF}#totop{color:#F1F6FF;border-color:#3A4778}
+.ct-big em,.ct-links a:hover{color:#FFB59E}#contact .s-side,.form-note{color:var(--muted)}#cform .form-note{color:#354B63}
+#cform{--ink:#10263F;--ink2:#354B63;--muted:#566D85;--line:#C6D9E8;--blue:#D9421C;color:#10263F}
+/* projeler: yana kayan uçuş */
+#projects,#about,#experience,#approach,#skills{padding-block:clamp(84px,9vw,130px)}
+.feat{grid-template-columns:1fr 1.05fr}.feat-vis{order:2;min-height:520px}
+#projects{overflow:hidden}
+.pgrid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);margin:-10px calc(var(--pad)*-1) 0;padding:20px var(--pad) 40px;scrollbar-width:none}.pgrid::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 min(400px,80vw);scroll-snap-align:start;border:0;border-radius:28px;min-height:430px;padding:32px}
+.pcard .ic{width:auto;height:auto;background:none;border-radius:0;font:800 104px/.8 var(--display);letter-spacing:-.05em;color:#BBDDF5}
+.pcard h4{font-size:29px;margin-top:34px}.pcard p{font-size:16px}
+.pcard:hover .ic{color:var(--blue)}
+.pnav{display:flex;gap:10px;justify-content:flex-end}.pnav button{width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:600 22px var(--mono);cursor:pointer;transition:background .2s,opacity .2s}.pnav button:hover{background:var(--blue)}.pnav button:disabled{opacity:.3;cursor:default}
+.info{background:#fff}
+@media(min-width:901px){
+ /* menü: altta yüzen iskele */
+ nav,nav.solid{top:auto;bottom:22px;left:50%;right:auto;transform:translateX(-50%);width:max-content;padding:7px 7px 7px 24px;gap:22px;background:#fff;border:0;border-radius:40px;box-shadow:0 18px 44px -16px rgba(8,16,40,.55);backdrop-filter:none;-webkit-backdrop-filter:none;color:#10263F}
+ .nav-links{gap:2px;letter-spacing:0;text-transform:none;font-size:15px;font-weight:500}.nav-links i{display:none}
+ .nav-links a{padding:11px 13px;border-radius:24px}.nav-links a::after{display:none}.nav-links a:hover{background:#E6F1FA}.nav-links a.act{background:#10263F;color:#fff}
+ .nav-cta{display:block;border:0;border-radius:30px;background:#D9421C;color:#fff;font-weight:600;padding:13px 20px;letter-spacing:0}.nav-cta:hover{background:#B53212;color:#fff}
+ .ap-wrap{row-gap:34px}.ap-item h4{justify-content:center;font-size:18px;padding:16px 14px;margin:0 6px;border-radius:30px;background:#fff;line-height:1.2;text-align:center}.ap-item h4 i{display:none}.ap-item.act h4{background:var(--ink);color:#fff}
+ .ap-item,.ap-item.act{background:none;padding:0}.ap-stage{grid-column:1/3;order:0}.ap-item .bd{margin-left:48px}.ap-item p{font-size:19px}
+}
+@media(min-width:901px) and (max-width:1080px){.nav-cta{display:none}nav,nav.solid{padding-right:10px;gap:10px}.nav-links a{padding-inline:9px;font-size:14px}.hero-stats{gap:20px}.stat>span{font-size:12px}}
+@media(max-width:900px){
+ nav,nav.solid{top:auto;bottom:14px;left:14px;right:14px;padding:6px 10px 6px 22px;background:#fff;border:0;border-radius:36px;box-shadow:0 14px 34px -12px rgba(8,16,40,.6);backdrop-filter:none;-webkit-backdrop-filter:none;color:#10263F}
+ body.menu .nav-links{background:#E6F1FA;gap:14px;padding-bottom:110px;font-size:38px;color:#10263F}.nav-links i{display:none}.nav-links a.act{color:#D9421C}
+ body.menu nav{box-shadow:none;background:none}
+ #hero{display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0;padding:0 var(--pad) 100px}.hero-l{order:1}.hero-stats{order:2}
+ .hero-kicker{position:relative;right:auto;top:auto;padding-top:24px;justify-content:flex-start;font-size:13px;letter-spacing:0;white-space:nowrap}
+ .hero-name{position:relative;inset:auto;margin-top:12px;font-size:clamp(76px,25.5vw,190px);line-height:.92}.hero-name .ln,.hero-name .ln:nth-child(3){display:block;margin:0;text-align:left}.hero-name .ln:nth-child(3){text-align:right;margin-right:-.03em;font-size:.94em;margin-top:23svh}
+ .hero-r{position:absolute;inset:auto 0 auto;top:calc(24px + 46vw);height:36svh;margin:0;order:0}
+ .hero-role,.hero-btns,.hero-stats{position:relative;left:auto;right:auto;bottom:auto}.hero-role{margin-top:18px;font-size:18px}.hero-btns{margin-top:20px}.hero-stats{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.stat{display:flex;align-items:baseline;gap:8px}.stat b{font-size:32px}
+ .feat{grid-template-columns:1fr}.feat-vis{order:0;min-height:260px}.pcard{min-height:400px;padding:26px}.pcard .ic{font-size:84px}.pcard h4{font-size:25px}
+ #certs{padding-bottom:300px;background-size:100% 70px,100% 100%,100% 100%}
+}
 </style>
 </head>
 <body>
@@ -355,36 +525,36 @@ footer a:hover{color:var(--blue)}
 
 <nav id="nav">
   <a href="#hero" class="logo">DYB<b>.</b></a>
-  <div class="nav-links">
-    <a href="#about">Hakkımda</a>
-    <a href="#experience">Deneyim</a>
-    <a href="#skills">Yetkinlikler</a>
-    <a href="#projects">Projeler</a>
-    <a href="#approach">Yaklaşım</a>
-    <a href="#certs">Sertifikalar</a>
-    <a href="#contact">İletişim</a>
+  <div class="nav-links" id="menu">
+    <a href="#projects"><i aria-hidden="true">01</i><span>Projeler</span></a>
+    <a href="#about"><i aria-hidden="true">02</i><span>Hakkımda</span></a>
+    <a href="#experience"><i aria-hidden="true">03</i><span>Deneyim</span></a>
+    <a href="#approach"><i aria-hidden="true">04</i><span>Yaklaşım</span></a>
+    <a href="#certs"><i aria-hidden="true">05</i><span>Sertifikalar</span></a>
+    <a href="#skills"><i aria-hidden="true">06</i><span>Yetkinlikler</span></a>
+    <a href="#contact"><i aria-hidden="true">07</i><span>İletişim</span></a>
   </div>
   <a href="#contact" class="nav-cta mag">İLETİŞİME GEÇ ↓</a>
-  <button class="burger" aria-label="Menü"><span></span><span></span></button>
+  <button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
 </nav>
 
 <!-- ═════ HERO ═════ -->
 <section id="hero">
-  <div class="hero-bgtxt">İHA</div>
-  <div class="hero-l">
+  <div class="sky" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><defs><filter id="cl" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".006 .014" numOctaves="5" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 1.2 0 0 -1.75"/></filter><linearGradient id="cm" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#000"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="mk"><rect width="1440" height="900" fill="url(#cm)"/></mask></defs><g mask="url(#mk)"><rect width="1440" height="900" filter="url(#cl)"/></g></svg></div>
     <div class="hero-kicker rv"><span class="dot"></span>İME / Staj fırsatlarına açığım · Kocaeli</div>
-    <h1 class="hero-name split" id="hname">
-      <span class="ln">Duha</span>
-      <span class="ln">Yusuf</span>
-      <span class="ln">Bindere</span>
-    </h1>
-    <div class="hero-role rv d2"><span class="pre">şu an&nbsp;→</span><span id="typed"></span></div>
     <div class="hero-stats rv d3">
       <div class="stat"><b><span class="cnt" data-to="3">0</span><sup>+</sup></b><span>Yıl İHA Takımı</span></div>
       <div class="stat"><b><span class="cnt" data-to="9">0</span><sup>+</sup></b><span>Proje</span></div>
       <div class="stat"><b><span class="cnt" data-to="4">0</span></b><span>Sertifika</span></div>
       <div class="stat"><b><span class="cnt" data-to="1">0</span></b><span>Staj</span></div>
     </div>
+  <div class="hero-l">
+    <h1 class="hero-name split" id="hname">
+      <span class="ln">Duha</span>
+      <span class="ln">Yusuf</span>
+      <span class="ln">Bindere</span>
+    </h1>
+    <div class="hero-role rv d2"><span class="pre">şu an&nbsp;→</span><span id="typed"></span></div>
     <div class="hero-btns rv d3">
       <a href="#projects" class="btn pri mag">Projelerimi Gör <span class="ar">→</span></a>
       <a href="https://github.com/DuhaYusufBindere" target="_blank" rel="noopener" class="btn mag">GitHub <span class="ar">↗</span></a>
@@ -409,9 +579,52 @@ footer a:hover{color:var(--blue)}
 
 <div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
 
+<!-- ═════ PROJECTS ═════ -->
+<section id="projects">
+  <div class="s-head rv"><span class="s-num">01</span><h2 class="s-title">Projeler</h2><span class="s-side">Seçili<br>Çalışmalar</span></div>
+
+  <article class="feat rv">
+    <div class="feat-vis">
+      <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9421C"/></marker></defs>
+        <path id="fpath" d="M60 300 C 60 120, 200 60, 300 110 S 360 290, 220 300 S 90 250, 140 180" fill="none" stroke="#D9421C" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <g font-family="Figtree" font-size="10" fill="#354B63">
+          <circle cx="60" cy="300" r="5" fill="#10263F"/><text x="72" y="304">KALKIŞ</text>
+          <circle cx="300" cy="110" r="4" fill="none" stroke="#10263F"/><text x="310" y="104">WP-1</text>
+          <circle cx="220" cy="300" r="4" fill="none" stroke="#10263F"/><text x="230" y="318">WP-2</text>
+          <g transform="translate(140 180)"><circle r="18" fill="none" stroke="#D9421C"/><circle r="28" fill="none" stroke="#D9421C" opacity=".4"><animate attributeName="r" values="18;40;18" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2.4s" repeatCount="indefinite"/></circle><path d="M-6 0H6M0-6V6" stroke="#D9421C"/></g>
+          <text x="164" y="176" fill="#D9421C">HEDEF</text>
+        </g>
+        <g><path d="M0-9 L6 7 L0 3 L-6 7Z" fill="#10263F"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#fpath"/></animateMotion></path></g>
+      </svg>
+    </div>
+    <div class="feat-body">
+      <div class="feat-meta">★ Öne Çıkan · 2023 — Bugün · Takım Projesi</div>
+      <h3>Savaşan İHA<br>Yarışması</h3>
+      <p>TEKNOFEST Savaşan İHA Yarışması kapsamında, otonom görev yürütebilen sabit kanatlı bir İHA sistemi geliştiriyoruz. Proje; gerçek zamanlı telemetri yönetimi, bilgisayarlı görü tabanlı hedef tespiti ve otonom uçuş kontrolünü kapsıyor. Gömülü sistem yazılımı, yer kontrol istasyonu entegrasyonu ve uçuş sırasında veri işleme altyapısı ekip olarak hayata geçiriliyor; süreç saha testleri ve yinelemeli mühendislik döngüleriyle ilerliyor.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">ROS2</span><span class="tag">ROS</span><span class="tag">XRCE-DDS</span><span class="tag">ArduPilot</span><span class="tag">PX4</span><span class="tag">MAVLink</span><span class="tag">MAVROS</span><span class="tag">OpenCV</span><span class="tag">Linux</span></div>
+      <div class="roles">
+        <div>ROLÜM<b>Ekip Lideri → Mentör</b></div>
+        <div>ALAN<b>Otonom Kontrol</b></div>
+        <div>TAKIM<b>Kılavuz Hürtürk İHA</b></div>
+      </div>
+    </div>
+  </article>
+
+  <div class="filters rv" id="filters">
+    <button class="flt act" data-f="all">Tümü</button>
+    <button class="flt" data-f="ai">Yapay Zekâ & Algoritma</button>
+    <button class="flt" data-f="be">Backend & Mimari</button>
+    <button class="flt" data-f="web">Web</button>
+    <button class="flt" data-f="emb">Gömülü</button>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="pnav"><button type="button" aria-label="Önceki projeler">←</button><button type="button" aria-label="Sonraki projeler">→</button></div>
+</section>
+
 <!-- ═════ ABOUT ═════ -->
 <section id="about">
-  <div class="s-head rv"><span class="s-num">01</span><h2 class="s-title">Hakkımda</h2><span class="s-side">Kim olduğum<br>ne yaptığım</span></div>
+  <div class="s-head rv"><span class="s-num">02</span><h2 class="s-title">Hakkımda</h2><span class="s-side">Kim olduğum<br>ne yaptığım</span></div>
   <div class="about-grid">
     <div>
       <h3 class="about-h split">Sistem düşünen, <em>detay</em> odaklı bir mühendis.</h3>
@@ -430,12 +643,12 @@ footer a:hover{color:var(--blue)}
 </section>
 
 <!-- ═════ EXPERIENCE ═════ -->
-<section id="experience" style="padding-top:0">
-  <div class="s-head rv"><span class="s-num">02</span><h2 class="s-title">Deneyim</h2><span class="s-side">2023 —<br>Bugün</span></div>
+<section id="experience">
+  <div class="s-head rv"><span class="s-num">03</span><h2 class="s-title">Deneyim</h2><span class="s-side">2023 —<br>Bugün</span></div>
   <div class="tl" id="tl">
     <div class="tl-line"><i id="tl-fill"></i></div>
 
-    <div class="tl-org">
+    <div class="tl-org"><svg class="climb" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 299C10 296 18 293 27 290C140 255 250 190 360 150C470 110 580 78 693 60C800 44 900 34 1000 30" vector-effect="non-scaling-stroke"/></svg><svg class="jet" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M11 0L-8 -9L-4 0L-8 9Z"/></svg>
       <div class="tl-org-h rv"><h3>Kılavuz Hürtürk İHA Takımı</h3><span>3 YIL 3 AY · KOCAELİ</span></div>
       <div class="job rv">
         <div class="when"><b>Eki 2026 — Devam</b>Yarı zamanlı · Uzaktan</div>
@@ -469,64 +682,9 @@ footer a:hover{color:var(--blue)}
   </div>
 </section>
 
-<!-- ═════ SKILLS ═════ -->
-<section id="skills">
-  <div class="s-head rv"><span class="s-num">03</span><h2 class="s-title">Yetkin<em>likler</em></h2><span class="s-side">Sürükle ·<br>Döndür · Keşfet</span></div>
-  <div class="sk-wrap">
-    <div class="sk-stage rv" id="skstage">
-      <canvas id="skill3d"></canvas>
-      <div id="sk-labels"></div>
-      <div class="sk-hint">↻ SÜRÜKLEYEREK DÖNDÜR</div>
-    </div>
-    <div class="sk-cats" id="skcats"></div>
-  </div>
-</section>
-
-<!-- ═════ PROJECTS ═════ -->
-<section id="projects">
-  <div class="s-head rv"><span class="s-num">04</span><h2 class="s-title">Projeler</h2><span class="s-side">Seçili<br>Çalışmalar</span></div>
-
-  <article class="feat rv">
-    <div class="feat-vis">
-      <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1428CC"/></marker></defs>
-        <path id="fpath" d="M60 300 C 60 120, 200 60, 300 110 S 360 290, 220 300 S 90 250, 140 180" fill="none" stroke="#1428CC" stroke-width="1.5" stroke-dasharray="6 6"/>
-        <g font-family="Syne Mono" font-size="10" fill="#3A3830">
-          <circle cx="60" cy="300" r="5" fill="#14130F"/><text x="72" y="304">KALKIŞ</text>
-          <circle cx="300" cy="110" r="4" fill="none" stroke="#14130F"/><text x="310" y="104">WP-1</text>
-          <circle cx="220" cy="300" r="4" fill="none" stroke="#14130F"/><text x="230" y="318">WP-2</text>
-          <g transform="translate(140 180)"><circle r="18" fill="none" stroke="#1428CC"/><circle r="28" fill="none" stroke="#1428CC" opacity=".4"><animate attributeName="r" values="18;40;18" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2.4s" repeatCount="indefinite"/></circle><path d="M-6 0H6M0-6V6" stroke="#1428CC"/></g>
-          <text x="164" y="176" fill="#1428CC">HEDEF</text>
-        </g>
-        <g><path d="M0-9 L6 7 L0 3 L-6 7Z" fill="#14130F"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#fpath"/></animateMotion></path></g>
-      </svg>
-    </div>
-    <div class="feat-body">
-      <div class="feat-meta">★ Öne Çıkan · 2023 — Bugün · Takım Projesi</div>
-      <h3>Savaşan İHA<br>Yarışması</h3>
-      <p>TEKNOFEST Savaşan İHA Yarışması kapsamında, otonom görev yürütebilen sabit kanatlı bir İHA sistemi geliştiriyoruz. Proje; gerçek zamanlı telemetri yönetimi, bilgisayarlı görü tabanlı hedef tespiti ve otonom uçuş kontrolünü kapsıyor. Gömülü sistem yazılımı, yer kontrol istasyonu entegrasyonu ve uçuş sırasında veri işleme altyapısı ekip olarak hayata geçiriliyor; süreç saha testleri ve yinelemeli mühendislik döngüleriyle ilerliyor.</p>
-      <div class="tags"><span class="tag">Python</span><span class="tag">ROS2</span><span class="tag">ROS</span><span class="tag">XRCE-DDS</span><span class="tag">ArduPilot</span><span class="tag">PX4</span><span class="tag">MAVLink</span><span class="tag">MAVROS</span><span class="tag">OpenCV</span><span class="tag">Linux</span></div>
-      <div class="roles">
-        <div>ROLÜM<b>Ekip Lideri → Mentör</b></div>
-        <div>ALAN<b>Otonom Kontrol</b></div>
-        <div>TAKIM<b>Kılavuz Hürtürk İHA</b></div>
-      </div>
-    </div>
-  </article>
-
-  <div class="filters rv" id="filters">
-    <button class="flt act" data-f="all">Tümü</button>
-    <button class="flt" data-f="ai">Yapay Zekâ & Algoritma</button>
-    <button class="flt" data-f="be">Backend & Mimari</button>
-    <button class="flt" data-f="web">Web</button>
-    <button class="flt" data-f="emb">Gömülü</button>
-  </div>
-  <div class="pgrid" id="pgrid"></div>
-</section>
-
 <!-- ═════ APPROACH ═════ -->
-<section id="approach" style="padding-top:0">
-  <div class="s-head rv"><span class="s-num">05</span><h2 class="s-title">Yak<em>laşım</em></h2><span class="s-side">Planlama · Tasarım<br>Yöntem · Yapay Zekâ</span></div>
+<section id="approach">
+  <div class="s-head rv"><span class="s-num">04</span><h2 class="s-title">Yak<em>laşım</em></h2><span class="s-side">Planlama · Tasarım<br>Yöntem · Yapay Zekâ</span></div>
   <div class="ap-wrap">
     <div class="ap-stage rv" id="apstage">
       <!-- 1 Gantt -->
@@ -548,61 +706,61 @@ footer a:hover{color:var(--blue)}
       <!-- 2 System design -->
       <div class="ap-vis" data-v="1">
         <div class="cap"><span>// Sistem Tasarımı · İHA Yazılım Mimarisi</span><span>BLOK ŞEMA</span></div>
-        <svg class="ap-svg" viewBox="0 0 520 330" font-family="Syne Mono" font-size="11">
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1428CC"/></marker></defs>
-          <g fill="#F5F1E8" stroke="#14130F" stroke-width="1.3">
+        <svg class="ap-svg" viewBox="0 0 520 330" font-family="Figtree" font-size="11">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9421C"/></marker></defs>
+          <g fill="#F4F9FD" stroke="#10263F" stroke-width="1.3">
             <rect x="15" y="30" width="120" height="54"/><rect x="200" y="30" width="140" height="54"/><rect x="395" y="30" width="110" height="54"/>
-            <rect x="185" y="140" width="170" height="70" fill="#14130F"/><rect x="15" y="250" width="150" height="54"/><rect x="375" y="250" width="130" height="54"/><rect x="395" y="140" width="110" height="54"/>
+            <rect x="185" y="140" width="170" height="70" fill="#10263F"/><rect x="15" y="250" width="150" height="54"/><rect x="375" y="250" width="130" height="54"/><rect x="395" y="140" width="110" height="54"/>
           </g>
-          <g fill="#14130F" text-anchor="middle">
-            <text x="75" y="55">KAMERA</text><text x="75" y="71" font-size="9" fill="#8A867D">görüntü akışı</text>
-            <text x="270" y="55">GÖRÜNTÜ İŞLEME</text><text x="270" y="71" font-size="9" fill="#8A867D">OpenCV · tespit/takip</text>
-            <text x="450" y="55">GPS / SENSÖR</text><text x="450" y="71" font-size="9" fill="#8A867D">konum · IMU</text>
-            <text x="270" y="170" fill="#F5F1E8">GÖREV BİLGİSAYARI</text><text x="270" y="188" font-size="9" fill="#9aa6ff">ROS 2 düğümleri · otonomi</text>
-            <text x="90" y="275">YER İSTASYONU</text><text x="90" y="291" font-size="9" fill="#8A867D">arayüz · telemetri</text>
-            <text x="440" y="275">UÇUŞ KONTROLCÜSÜ</text><text x="440" y="291" font-size="9" fill="#8A867D">ArduPilot / PX4</text>
-            <text x="450" y="165">GAZEBO</text><text x="450" y="181" font-size="9" fill="#8A867D">SITL simülasyon</text>
+          <g fill="#10263F" text-anchor="middle">
+            <text x="75" y="55">KAMERA</text><text x="75" y="71" font-size="9" fill="#566D85">görüntü akışı</text>
+            <text x="270" y="55">GÖRÜNTÜ İŞLEME</text><text x="270" y="71" font-size="9" fill="#566D85">OpenCV · tespit/takip</text>
+            <text x="450" y="55">GPS / SENSÖR</text><text x="450" y="71" font-size="9" fill="#566D85">konum · IMU</text>
+            <text x="270" y="170" fill="#F4F9FD">GÖREV BİLGİSAYARI</text><text x="270" y="188" font-size="9" fill="#F4F9FD">ROS 2 düğümleri · otonomi</text>
+            <text x="90" y="275">YER İSTASYONU</text><text x="90" y="291" font-size="9" fill="#566D85">arayüz · telemetri</text>
+            <text x="440" y="275">UÇUŞ KONTROLCÜSÜ</text><text x="440" y="291" font-size="9" fill="#566D85">ArduPilot / PX4</text>
+            <text x="450" y="165">GAZEBO</text><text x="450" y="181" font-size="9" fill="#566D85">SITL simülasyon</text>
           </g>
-          <g stroke="#1428CC" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+          <g stroke="#D9421C" stroke-width="1.5" fill="none" marker-end="url(#ar)">
             <path class="flow" d="M135 57H198"/><path class="flow" d="M270 84V138"/><path class="flow" d="M450 84Q450 110 357 150"/>
             <path class="flow" d="M357 195Q440 200 440 248"/><path class="flow" d="M185 190Q90 200 90 248"/><path class="flow" d="M395 167H358"/>
           </g>
-          <g font-size="9" fill="#1428CC"><text x="372" y="230">MAVLink / XRCE-DDS</text><text x="70" y="225">telemetri</text><text x="358" y="160">SITL</text></g>
+          <g font-size="9" fill="#D9421C"><text x="372" y="230">MAVLink / XRCE-DDS</text><text x="70" y="225">telemetri</text><text x="358" y="160">SITL</text></g>
         </svg>
       </div>
       <!-- 3 Methodology -->
       <div class="ap-vis" data-v="2">
-        <div class="cap"><span>// Tasarım Metodolojisi · Yinelemeli Döngü</span><span>ITERATE</span></div>
-        <svg class="ap-svg" viewBox="0 0 400 380" font-family="Syne Mono" font-size="11">
-          <circle cx="200" cy="190" r="120" fill="none" stroke="#CCC8BE" stroke-dasharray="4 6"/>
-          <g class="spin"><circle cx="200" cy="70" r="7" fill="#1428CC"/></g>
+        <div class="cap"><span>// Tasarım Metodolojisi · Yinelemeli Döngü</span><span>YİNELE</span></div>
+        <svg class="ap-svg" viewBox="0 0 400 380" font-family="Figtree" font-size="11">
+          <circle cx="200" cy="190" r="120" fill="none" stroke="#C6D9E8" stroke-dasharray="4 6"/>
+          <g class="spin"><circle cx="200" cy="70" r="7" fill="#D9421C"/></g>
           <g text-anchor="middle">
-            <g transform="translate(200 70)"><circle r="38" fill="#14130F"/><text y="4" fill="#F5F1E8">Gereksinim</text></g>
-            <g transform="translate(314 153)"><circle r="38" fill="#F5F1E8" stroke="#14130F"/><text y="4">Tasarım</text></g>
-            <g transform="translate(270 287)"><circle r="38" fill="#F5F1E8" stroke="#14130F"/><text y="-2">Geliştirme</text><text y="12" font-size="9" fill="#8A867D">TDD</text></g>
-            <g transform="translate(130 287)"><circle r="38" fill="#F5F1E8" stroke="#14130F"/><text y="-2">Simülasyon</text><text y="12" font-size="9" fill="#8A867D">SITL</text></g>
-            <g transform="translate(86 153)"><circle r="38" fill="#1428CC"/><text y="-2" fill="#fff">Saha</text><text y="12" fill="#fff">Testi</text></g>
-            <text x="200" y="186" font-size="13" fill="#14130F">ÖLÇ ·</text><text x="200" y="204" font-size="13" fill="#1428CC">İYİLEŞTİR</text>
+            <g transform="translate(200 70)"><circle r="38" fill="#10263F"/><text y="4" fill="#F4F9FD">Gereksinim</text></g>
+            <g transform="translate(314 153)"><circle r="38" fill="#F4F9FD" stroke="#10263F"/><text y="4">Tasarım</text></g>
+            <g transform="translate(270 287)"><circle r="38" fill="#F4F9FD" stroke="#10263F"/><text y="-2">Geliştirme</text><text y="12" font-size="9" fill="#566D85">TDD</text></g>
+            <g transform="translate(130 287)"><circle r="38" fill="#F4F9FD" stroke="#10263F"/><text y="-2">Simülasyon</text><text y="12" font-size="9" fill="#566D85">SITL</text></g>
+            <g transform="translate(86 153)"><circle r="38" fill="#D9421C"/><text y="-2" fill="#FFFFFF">Saha</text><text y="12" fill="#FFFFFF">Testi</text></g>
+            <text x="200" y="186" font-size="13" fill="#10263F">ÖLÇ ·</text><text x="200" y="204" font-size="13" fill="#D9421C">İYİLEŞTİR</text>
           </g>
         </svg>
       </div>
       <!-- 4 AI -->
       <div class="ap-vis" data-v="3">
-        <div class="cap"><span>// Yapay Zekâ · Uçtan Uca Akış</span><span>ML PIPELINE</span></div>
-        <svg class="ap-svg" viewBox="0 0 520 320" font-family="Syne Mono" font-size="11">
-          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1428CC"/></marker></defs>
-          <g stroke="#14130F" stroke-width="1.3">
-            <rect x="10" y="40" width="110" height="60" fill="#F5F1E8"/><rect x="150" y="40" width="110" height="60" fill="#F5F1E8"/><rect x="290" y="40" width="110" height="60" fill="#14130F"/><rect x="410" y="40" width="100" height="60" fill="#F5F1E8"/>
-            <rect x="150" y="200" width="220" height="70" fill="#1428CC" stroke="#1428CC"/>
+        <div class="cap"><span>// Yapay Zekâ · Uçtan Uca Akış</span><span>MODEL AKIŞI</span></div>
+        <svg class="ap-svg" viewBox="0 0 520 320" font-family="Figtree" font-size="11">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9421C"/></marker></defs>
+          <g stroke="#10263F" stroke-width="1.3">
+            <rect x="10" y="40" width="110" height="60" fill="#F4F9FD"/><rect x="150" y="40" width="110" height="60" fill="#F4F9FD"/><rect x="290" y="40" width="110" height="60" fill="#10263F"/><rect x="410" y="40" width="100" height="60" fill="#F4F9FD"/>
+            <rect x="150" y="200" width="220" height="70" fill="#D9421C" stroke="#D9421C"/>
           </g>
           <g text-anchor="middle">
-            <text x="65" y="67">VERİ</text><text x="65" y="83" font-size="9" fill="#8A867D">sensör · görüntü</text>
-            <text x="205" y="67">ÖN İŞLEME</text><text x="205" y="83" font-size="9" fill="#8A867D">temizleme · gürültü</text>
-            <text x="345" y="67" fill="#F5F1E8">MODEL</text><text x="345" y="83" font-size="9" fill="#9aa6ff">LSTM · GRU · CNN</text>
-            <text x="460" y="67">DEĞERLENDİR</text><text x="460" y="83" font-size="9" fill="#8A867D">F1 · dayanıklılık</text>
-            <text x="260" y="230" fill="#fff">AÇIKLANABİLİRLİK & KULLANIM</text><text x="260" y="250" font-size="9" fill="#dfe3ff">olasılıksal otomata · görü · yerel LLM</text>
+            <text x="65" y="67">VERİ</text><text x="65" y="83" font-size="9" fill="#566D85">sensör · görüntü</text>
+            <text x="205" y="67">ÖN İŞLEME</text><text x="205" y="83" font-size="9" fill="#566D85">temizleme · gürültü</text>
+            <text x="345" y="67" fill="#F4F9FD">MODEL</text><text x="345" y="83" font-size="9" fill="#F4F9FD">LSTM · GRU · CNN</text>
+            <text x="460" y="67">DEĞERLENDİR</text><text x="460" y="83" font-size="9" fill="#566D85">F1 · dayanıklılık</text>
+            <text x="260" y="230" fill="#FFFFFF">AÇIKLANABİLİRLİK & KULLANIM</text><text x="260" y="250" font-size="9" fill="#FFFFFF">olasılıksal otomata · görü · yerel LLM</text>
           </g>
-          <g stroke="#1428CC" stroke-width="1.5" fill="none" marker-end="url(#ar2)">
+          <g stroke="#D9421C" stroke-width="1.5" fill="none" marker-end="url(#ar2)">
             <path class="flow" d="M120 70H148"/><path class="flow" d="M260 70H288"/><path class="flow" d="M400 70H408"/><path class="flow" d="M460 100Q460 235 372 235"/>
           </g>
         </svg>
@@ -627,9 +785,22 @@ footer a:hover{color:var(--blue)}
 
 <!-- ═════ CERTS ═════ -->
 <section id="certs">
-  <div class="s-head rv"><span class="s-num">06</span><h2 class="s-title">Sertifi<em>kalar</em></h2><span class="s-side">Kartlara tıkla<br>Ayrıntıyı gör</span></div>
+  <div class="s-head rv"><span class="s-num">05</span><h2 class="s-title">Sertifi<em>kalar</em></h2><span class="s-side">Kartlara tıkla<br>Ayrıntıyı gör</span></div>
   <div class="cgrid" id="cgrid"></div>
   <p class="cert-note rv">↻ Kartın arkasında yeterlilik kimliği ve doğrulama bağlantısı var.</p>
+</section>
+
+<!-- ═════ SKILLS ═════ -->
+<section id="skills">
+  <div class="s-head rv"><span class="s-num">06</span><h2 class="s-title">Yetkin<em>likler</em></h2><span class="s-side">Sürükle ·<br>Döndür · Keşfet</span></div>
+  <div class="sk-wrap">
+    <div class="sk-stage rv" id="skstage">
+      <canvas id="skill3d"></canvas>
+      <div id="sk-labels"></div>
+      <div class="sk-hint">↻ SÜRÜKLEYEREK DÖNDÜR</div>
+    </div>
+    <div class="sk-cats" id="skcats"></div>
+  </div>
 </section>
 
 <!-- ═════ CONTACT ═════ -->
@@ -665,7 +836,7 @@ const DATA={
   roles:['Yazılım Ekip Mentörü @ Hürtürk İHA','Otonom uçuş sistemleri','ROS2 · MAVLink · PX4','Backend & mikroservisler','Yapay zekâ & zaman serileri'],
   marquee:['Otonom Sistemler','ROS2','Bilgisayarlı Görü','Mikroservisler','FastAPI','Yapay Zekâ','Gömülü Yazılım','MAVLink','Graf Algoritmaları','ASP.NET Core'],
   skills:[
-    {k:'Yazılım Dilleri',c:'#7d8cff',items:['Python','C','C#','C++','Java','JavaScript','SQL','Bash','PHP']},
+    {k:'Yazılım Dilleri',c:'#FFB59E',items:['Python','C','C#','C++','Java','JavaScript','SQL','Bash','PHP']},
     {k:'Otonom & Gömülü',c:'#ffb347',items:['ROS / ROS2','ArduPilot','PX4','MAVLink','MAVROS','XRCE-DDS','MicroPython','MPC']},
     {k:'Görü & Yapay Zekâ',c:'#5fd39a',items:['OpenCV','PyTorch','LSTM / GRU','Yerel LLM','Veri Yapıları','Graf Algoritmaları']},
     {k:'Backend & Web',c:'#ff7b9c',items:['FastAPI','ASP.NET Core','Node.js','React','MongoDB','Redis','MySQL']},
@@ -696,10 +867,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 $('#yr').textContent=new Date().getFullYear();
 $('#marq').innerHTML=[0,1].map(()=>DATA.marquee.map(m=>`<span>${esc(m)}</span>`).join('')).join('');
 $('#skcats').innerHTML=DATA.skills.map((s,i)=>`<div class="sk-cat rv" data-i="${i}"><h4>${esc(s.k)} <i>0${i+1} / ${s.items.length}</i></h4><ul>${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-$('#pgrid').innerHTML=DATA.projects.map(p=>`<a class="pcard rv" data-f="${p.f}" href="${p.u}" target="_blank" rel="noopener"><div class="shine"></div><div class="top"><div class="ic">${p.ic}</div><span class="yr">${p.y}</span></div><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="lnk">GitHub'da İncele <i>↗</i></div></a>`).join('');
+$('#pgrid').innerHTML=DATA.projects.map((p,i)=>`<a class="pcard rv" data-f="${p.f}" href="${p.u}" target="_blank" rel="noopener"><div class="shine"></div><div class="top"><div class="ic" aria-hidden="true">${String(i+1).padStart(2,"0")}</div><span class="yr">${p.y}</span></div><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="lnk">GitHub'da İncele <i>↗</i></div></a>`).join('');
 $('#cgrid').innerHTML=DATA.certs.map((c,i)=>`<div class="cert rv d${i%4}" tabindex="0" role="button" aria-label="${esc(c.t)} sertifikasını çevir">
   <div class="face front"><div class="issuer">${esc(c.iss)}</div><div class="seal ${c.b?'b':''}">${esc(c.seal)}</div><h4>${esc(c.t)}</h4><div class="dt"><span>${esc(c.dt)}</span></div><span class="flip-h">ÇEVİR ↻</span></div>
-  <div class="face back"><div class="issuer" style="color:#9aa6ff">${esc(c.iss)}</div><p>${esc(c.d)}</p><div class="id">YETERLİLİK KİMLİĞİ<br>${esc(c.id)}</div>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">Belgeyi doğrula ↗</a>`:''}<span class="flip-h">ÇEVİR ↻</span></div></div>`).join('');
+  <div class="face back"><div class="issuer" style="color:var(--pacc)">${esc(c.iss)}</div><p>${esc(c.d)}</p><div class="id">YETERLİLİK KİMLİĞİ<br>${esc(c.id)}</div>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">Belgeyi doğrula ↗</a>`:''}<span class="flip-h">ÇEVİR ↻</span></div></div>`).join('');
 
 /* split headings into words */
 $$('.split').forEach(el=>{
@@ -716,7 +887,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let n=0;const L=$('#loader'),num=$('#lnum'),bar=$('#lbar');
   const done=()=>{L.classList.add('done');setTimeout(()=>{$('#hname').classList.add('on');$$('#hero .rv').forEach(e=>e.classList.add('on'));countUp();},350);setTimeout(()=>L.remove(),1200);};
   if(reduce){done();return;}
-  const iv=setInterval(()=>{n+=Math.ceil(Math.random()*9);if(n>=100){n=100;clearInterval(iv);setTimeout(done,250);}num.textContent=String(n).padStart(2,'0');bar.style.transform=`scaleX(${n/100})`;},45);
+  const iv=setInterval(()=>{n+=Math.ceil(Math.random()*18);if(n>=100){n=100;clearInterval(iv);setTimeout(done,250);}num.textContent=String(n).padStart(2,'0');bar.style.transform=`scaleX(${n/100})`;},45);
 })();
 
 /* ── counters ── */
@@ -747,8 +918,8 @@ function onScroll(){
   const p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);$('#tl-fill').style.transform=`scaleY(${p})`;
 }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-$('.burger').addEventListener('click',()=>document.body.classList.toggle('menu'));
-links.forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu')));
+$('.burger').addEventListener('click',e=>e.currentTarget.setAttribute('aria-expanded',document.body.classList.toggle('menu')));
+links.forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu');$('.burger').setAttribute('aria-expanded','false');}));
 $('#totop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
 /* ── cursor + magnetic ── */
@@ -783,7 +954,7 @@ $$('.flt').forEach(b=>b.addEventListener('click',()=>{
 (function(){
   const items=$$('.ap-item'),vis=$$('.ap-vis');
   const show=i=>{items.forEach(x=>x.classList.toggle('act',+x.dataset.v===i));vis.forEach(v=>{v.classList.remove('on');if(+v.dataset.v===i){void v.offsetWidth;v.classList.add('on');}});};
-  items.forEach(x=>x.addEventListener('click',()=>show(+x.dataset.v)));
+  items.forEach(x=>{const h=$('h4',x);h.tabIndex=0;h.setAttribute('role','button');x.addEventListener('click',()=>show(+x.dataset.v));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(+x.dataset.v);}});});
   const g=vis[0];g.classList.remove('on');
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){if(!vis.some(v=>v.classList.contains('on')))show(0);o.disconnect();}}),{threshold:.3}).observe($('#apstage'));
 })();
@@ -799,7 +970,7 @@ $$('.cert').forEach(c=>{const t=()=>c.classList.toggle('flip');
   const say=(t,c)=>{st.textContent=t;st.style.color=c||'';};
   f.addEventListener('submit',async e=>{e.preventDefault();
     const n=$('#fn').value.trim(),m=$('#fe').value.trim(),b=$('#fm').value.trim();
-    if(!n||!b||!/^\S+@\S+\.\S+$/.test(m)){say('Lütfen adını, geçerli bir e-posta adresini ve mesajını yaz.','#b3261e');return;}
+    if(!n||!b||!/^\S+@\S+\.\S+$/.test(m)){say('Lütfen adını, geçerli bir e-posta adresini ve mesajını yaz.','#a3121d');return;}
     if($('#fh').value)return;
     btn.disabled=true;btn.innerHTML='Gönderiliyor…';say('');
     try{
@@ -807,9 +978,9 @@ $$('.cert').forEach(c=>{const t=()=>c.classList.toggle('flip');
         body:JSON.stringify({Ad:n,'E-posta':m,Mesaj:b,_replyto:m,_subject:'Portfolyo sitesinden yeni mesaj · '+n,_template:'table',_captcha:'false'})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||r.status);
-      f.reset();say('Teşekkürler! Mesajın iletildi, en kısa sürede dönüş yapacağım. ✓','#1a7a40');btn.innerHTML='Gönderildi ✓';
+      f.reset();say('Teşekkürler! Mesajın iletildi, en kısa sürede dönüş yapacağım. ✓','#17683A');btn.innerHTML='Gönderildi ✓';
       setTimeout(()=>{btn.innerHTML=lbl;btn.disabled=false;},4000);
-    }catch(err){say('Mesaj şu an gönderilemedi. Lütfen birazdan tekrar dene ya da duha.bndr@gmail.com adresine yaz.','#b3261e');btn.innerHTML=lbl;btn.disabled=false;}
+    }catch(err){say('Mesaj şu an gönderilemedi. Lütfen birazdan tekrar dene ya da duha.bndr@gmail.com adresine yaz.','#a3121d');btn.innerHTML=lbl;btn.disabled=false;}
   });
 })();
 </script>
@@ -818,7 +989,7 @@ $$('.cert').forEach(c=>{const t=()=>c.classList.toggle('flip');
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const INK=0x14130f,BLUE=0x1428cc,BG=0xf5f1e8;
+const INK=0x10263f,BLUE=0xd9421c,BG=0xffffff;
 
 function makeRenderer(canvas){
   try{const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));return r;}
@@ -831,9 +1002,9 @@ function visibleWatcher(el){const s={v:true};new IntersectionObserver(([e])=>s.v
 (function(){
   const canvas=document.getElementById('hero3d');const renderer=makeRenderer(canvas);if(!renderer)return;
   const scene=new THREE.Scene();
-  const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,3.6,10.5);camera.lookAt(0,-.3,0);
+  const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,-2.4,10.2);camera.lookAt(0,0,0);if(innerWidth<900)camera.zoom=.95;
   const fill=new THREE.MeshBasicMaterial({color:BG,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
-  const fillB=new THREE.MeshBasicMaterial({color:0xdfe3ff,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const fillB=new THREE.MeshBasicMaterial({color:0xffd9cc,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
   const lineInk=new THREE.LineBasicMaterial({color:INK});
   const lineBlue=new THREE.LineBasicMaterial({color:BLUE});
   function part(geo,line=lineInk,f=fill){const g=new THREE.Group();g.add(new THREE.Mesh(geo,f));g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,18),line));return g;}
@@ -845,8 +1016,8 @@ function visibleWatcher(el){const s={v:true};new IntersectionObserver(([e])=>s.v
   const profC=new THREE.SplineCurve(prof).getPoints(40);
   const podG=new THREE.LatheGeometry(profC,48);podG.rotateZ(-Math.PI/2);podG.scale(1.45,.78,1);
   const pod=new THREE.Group();pod.position.set(-.275,-.12,0);body.add(pod);
-  pod.add(new THREE.Mesh(podG,new THREE.MeshBasicMaterial({color:0x22211d,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
-  const podLine=new THREE.LineBasicMaterial({color:0x9d998d});
+  pod.add(new THREE.Mesh(podG,new THREE.MeshBasicMaterial({color:0xf4f9fd,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));
+  const podLine=new THREE.LineBasicMaterial({color:0x8ca6bd});
   const P=(r,y,f)=>new THREE.Vector3(y*1.45,-r*Math.sin(f)*.78,r*Math.cos(f));
   for(let k=0;k<8;k++){const f=k/8*Math.PI*2;pod.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(profC.map(v=>P(v.x,v.y,f))),podLine));}
   [6,12,20,28,34].forEach(i=>{const v=profC[i],pts=[];for(let k=0;k<=48;k++)pts.push(P(v.x*1.004,v.y,k/48*Math.PI*2));pod.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),podLine));});
@@ -888,20 +1059,20 @@ function visibleWatcher(el){const s={v:true};new IntersectionObserver(([e])=>s.v
   });
   // camera gimbal under nose
   const gim=part(new THREE.SphereGeometry(.11,12,8),lineBlue,fillB);gim.position.set(1.0,-.36,0);body.add(gim);
-  plane.scale.setScalar(.82);
+  plane.scale.setScalar(1.2);
   scene.add(plane);
 
   // ground grid + flight ring
-  const grid=new THREE.GridHelper(40,40,INK,INK);grid.material.transparent=true;grid.material.opacity=.09;grid.position.y=-2.6;scene.add(grid);
+  const grid=new THREE.GridHelper(40,40,INK,INK);grid.material.transparent=true;grid.material.opacity=.09;grid.position.y=-2.6;
   const ringPts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;ringPts.push(new THREE.Vector3(Math.cos(a)*4.6,-2.58,Math.sin(a)*4.6));}
-  const ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts),new THREE.LineDashedMaterial({color:BLUE,dashSize:.25,gapSize:.18,transparent:true,opacity:.6}));ring.computeLineDistances();scene.add(ring);
+  const ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts),new THREE.LineDashedMaterial({color:BLUE,dashSize:.25,gapSize:.18,transparent:true,opacity:.6}));ring.computeLineDistances();
   // shadow ellipse
-  const sh=new THREE.Mesh(new THREE.CircleGeometry(1.6,40),new THREE.MeshBasicMaterial({color:INK,transparent:true,opacity:.03}));sh.rotation.x=-Math.PI/2;sh.scale.set(1.3,.6,1);sh.position.y=-2.57;scene.add(sh);
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(1.6,40),new THREE.MeshBasicMaterial({color:INK,transparent:true,opacity:.03}));sh.rotation.x=-Math.PI/2;sh.scale.set(1.3,.6,1);sh.position.y=-2.57;
   // floating particles (waypoints)
   const pg=new THREE.BufferGeometry();const N=140,pos=new Float32Array(N*3);
   for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=Math.random()*6-2.4;pos[i*3+2]=(Math.random()-.5)*10;}
   pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:INK,size:.035,transparent:true,opacity:.5}));scene.add(pts);
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:INK,size:.035,transparent:true,opacity:.5}));
 
   const host=canvas.parentElement;const resize=()=>fitTo(renderer,camera,canvas);addEventListener('resize',resize);resize();
   const vis=visibleWatcher(host);
@@ -924,7 +1095,7 @@ function visibleWatcher(el){const s={v:true};new IntersectionObserver(([e])=>s.v
     mx+=(tx-mx)*.05;my+=(ty-my)*.05;
     if(!drag){spinV*=.95;spin+=spinV;}
     const sc=Math.min(scrollY/innerHeight,1.2);
-    plane.rotation.y=-.75+Math.sin(t*.22)*.45*k+mx*.5+spin+sc*1.6;
+    plane.rotation.y=-.6+Math.sin(t*.22)*.3*k+mx*.4+spin+sc*1.2;
     plane.rotation.z=-mx*.3+Math.sin(t*.8)*.05*k;
     plane.rotation.x=Math.sin(t*.6)*.06*k-my*.12;
     plane.position.y=Math.sin(t*1.1)*.18*k+.2-sc*.6;
@@ -964,14 +1135,14 @@ function visibleWatcher(el){const s={v:true};new IntersectionObserver(([e])=>s.v
   world.add(new THREE.Points(ng,new THREE.PointsMaterial({size:.13,vertexColors:true})));
   // edges: nearest neighbours + same-category links
   const segs=[];items.forEach((a,i)=>{const d=items.map((b,j)=>({j,d:a.p.distanceTo(b.p)})).filter(o=>o.j!==i).sort((x,y)=>x.d-y.d).slice(0,3);d.forEach(o=>{if(o.j>i)segs.push(a.p,items[o.j].p);});});
-  world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs),new THREE.LineBasicMaterial({color:0xf5f1e8,transparent:true,opacity:.14})));
-  const catLines=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x7d8cff,transparent:true,opacity:.85}));world.add(catLines);
+  world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs),new THREE.LineBasicMaterial({color:0xf1f6ff,transparent:true,opacity:.14})));
+  const catLines=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffb59e,transparent:true,opacity:.85}));world.add(catLines);
   // wire sphere
-  const ws=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(R*.98,1)),new THREE.LineBasicMaterial({color:0xf5f1e8,transparent:true,opacity:.05}));world.add(ws);
-  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,0),new THREE.MeshBasicMaterial({color:BLUE,wireframe:true}));world.add(core);
+  const ws=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(R*.98,1)),new THREE.LineBasicMaterial({color:0xf1f6ff,transparent:true,opacity:.05}));world.add(ws);
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,0),new THREE.MeshBasicMaterial({color:0xffb59e,wireframe:true}));world.add(core);
   // labels
   items.forEach(it=>{const s=document.createElement('span');s.textContent=it.name;s.style.color=it.color;s.style.border='1px solid '+it.color+'55';labelsEl.appendChild(s);it.el=s;});
-  const resize=()=>fitTo(renderer,camera,stage);addEventListener('resize',resize);resize();
+  const resize=()=>{camera.position.z=9.6*Math.max(1,1.16*stage.clientHeight/(stage.clientWidth||1));fitTo(renderer,camera,stage)};addEventListener('resize',resize);resize();
   const vis=visibleWatcher(stage);
   let rx=.3,ry=0,vx=0,vy=.004,drag=false,lx=0,ly=0;
   stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId);});
@@ -1000,6 +1171,14 @@ function visibleWatcher(el){const s={v:true};new IntersectionObserver(([e])=>s.v
   }
   frame();
 })();
+</script>
+<script>
+(function(){const g=document.getElementById('pgrid'),b=[...document.querySelectorAll('.pnav button')];
+const adim=()=>{const c=g.querySelector('.pcard:not(.hide)');return c?c.offsetWidth+20:320;};
+b[0].onclick=()=>g.scrollBy({left:-adim(),behavior:'smooth'});b[1].onclick=()=>g.scrollBy({left:adim(),behavior:'smooth'});
+const f=()=>{b[0].disabled=g.scrollLeft<8;b[1].disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-8;};
+g.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);
+document.querySelectorAll('.flt').forEach(x=>x.addEventListener('click',()=>{g.scrollLeft=0;requestAnimationFrame(f);}));f();})();
 </script>
 </body>
 </html>
